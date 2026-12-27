@@ -47,5 +47,14 @@ app.put('/api/productos/:id/stock', async (req, res) => {
         res.status(500).json({ error: error.message });
     }
 });
+// Eliminar un producto por ID
+app.delete('/api/productos/:id', async (req, res) => {
+    try {
+        await pool.query('DELETE FROM productos WHERE id = ?', [req.params.id]);
+        res.json({ mensaje: 'Producto eliminado correctamente' });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
 
 app.listen(3000, () => console.log('API StockSync corriendo en http://localhost:3000'));
