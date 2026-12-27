@@ -34,6 +34,6 @@ Proyecto académico desarrollado para la asignatura **Arquitectura de Software**
    *El servidor quedará activo en `http://localhost:3000`.*
 
 ### 3. Ejecución de los Entornos Cliente
-* **Entorno Web:** Abrir `web/index.html` en cualquier navegador web moderno (o mediante Live Server).
+* **Entorno Web:** Abrir https://jairolondonot-eng.github.io/Proyecto/web/index.html en cualquier navegador web moderno (o mediante Live Server).
 * **Entorno Escritorio:** Ejecutar el instalador/aplicación `.exe https://drive.google.com/file/d/1VYIV7yihGRODvgaH-J2QlcyB3pJ-4fqu/view?usp=sharing.
 * **Entorno Móvil:** Instalar el paquete `.apk` https://drive.google.com/file/d/13AsJ1_Ee9ioZ1sAPJcdE3XndU4w-BWuN/view?usp=sharing en un dispositivo o emulador Android (asegurándose de configurar la IP local del servidor en la misma red Wi-Fi).
