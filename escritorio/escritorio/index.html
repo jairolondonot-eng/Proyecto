@@ -10,7 +10,6 @@
 <div class="container py-4">
     <h2 class="mb-4 text-primary">StockSync — Gestión Multiplataforma</h2>
     
-    <!-- Formulario de Registro -->
     <div class="card mb-4 shadow-sm">
         <div class="card-body">
             <h5>Registrar Producto</h5>
@@ -25,7 +24,6 @@
         </div>
     </div>
 
-    <!-- Tabla de Inventario -->
     <div class="card shadow-sm">
         <div class="card-body">
             <div class="d-flex justify-content-between mb-2">
@@ -34,7 +32,7 @@
             </div>
             <div class="table-responsive">
                 <table class="table table-striped">
-                    <thead><tr><th>Código</th><th>Nombre</th><th>Categoría</th><th>Stock</th><th>Precio</th><th>Acción</th></tr></thead>
+                    <thead><tr><th>Código</th><th>Nombre</th><th>Categoría</th><th>Stock</th><th>Precio</th><th>Acciones</th></tr></thead>
                     <tbody id="tablaProductos"></tbody>
                 </table>
             </div>
@@ -43,7 +41,6 @@
 </div>
 
 <script>
-    // Si pruebas en celular físico, cambia 'localhost' por la IP local de tu PC (ej. 192.168.1.15)
     const API_URL = 'http://localhost:3000/api/productos';
 
     async function cargarProductos() {
@@ -57,7 +54,10 @@
                 <td>${p.categoria}</td>
                 <td><strong>${p.stock}</strong></td>
                 <td>$${Number(p.precio).toLocaleString()}</td>
-                <td><button class="btn btn-sm btn-warning" onclick="descontarStock(${p.id}, ${p.stock})">-1 Unidad</button></td>
+                <td>
+                    <button class="btn btn-sm btn-warning" onclick="descontarStock(${p.id}, ${p.stock})">-1 Unidad</button>
+                    <button class="btn btn-sm btn-danger" onclick="eliminarProducto(${p.id})">Eliminar</button>
+                </td>
             </tr>
         `).join('');
     }
@@ -86,6 +86,14 @@
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ stock: stockActual - 1 })
+        });
+        cargarProductos();
+    }
+
+    async function eliminarProducto(id) {
+        if (!confirm('¿Seguro que deseas eliminar este producto de forma permanente?')) return;
+        await fetch(`${API_URL}/${id}`, {
+            method: 'DELETE'
         });
         cargarProductos();
     }
